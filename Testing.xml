@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Tricentis Automation Suite" parallel="false">
+
+    <test name="Website Automation Tests">
+
+        <classes>
+
+            <class name="TricentisSelenium.Tricentis.HomePageTest"/>
+
+            <class name="TricentisSelenium.Tricentis.SearchTest"/>
+
+            <class name="TricentisSelenium.Tricentis.ProductTest"/>
+
+            <class name="TricentisSelenium.Tricentis.RegisterTest"/>
+
+            <class name="TricentisSelenium.Tricentis.LoginTest"/>
+
+            <class name="TricentisSelenium.Tricentis.CartTest"/>
+            
+            <class name="TricentisSelenium.Tricentis.NavigationTest"/>
+
+            <class name="TricentisSelenium.Tricentis.ContactTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>
