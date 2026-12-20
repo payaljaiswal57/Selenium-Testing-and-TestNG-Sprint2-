@@ -90,10 +90,20 @@ public class SearchTest extends ParentTest {
 
         String pageText = body.getText();
 
-        System.out.println("Search Result Message: " + pageText);
+        String message = "";
+
+        for (String line : pageText.split("\\n")) {
+
+            if (line.contains("No products were found")) {
+                message = line.trim();
+                break;
+            }
+        }
+
+        System.out.println("Search Result Message: " + message);
 
         Assert.assertTrue(
-                pageText.contains("No products were found"),
+                message.contains("No products were found"),
                 "No product message was not displayed");
 
         System.out.println(
