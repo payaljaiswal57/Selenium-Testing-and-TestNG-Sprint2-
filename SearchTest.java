@@ -3,79 +3,100 @@ package TricentisSelenium.Tricentis;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class SearchTest extends ParentTest {
 
+    // Test Case 1: Verify search box
     @Test(priority = 6)
     public void verifySearchBox() {
 
-        boolean search = driver.findElement(
-                By.id("small-searchterms")).isDisplayed();
+        driver.get("https://demowebshop.tricentis.com/");
+
+        WebElement searchBox = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.id("small-searchterms")));
+
+        boolean search = searchBox.isDisplayed();
 
         System.out.println("Search Box Displayed: " + search);
 
-        Assert.assertTrue(search);
+        Assert.assertTrue(search, "Search box is not displayed");
     }
 
+    // Test Case 2: Search existing product
     @Test(priority = 7)
     public void searchExistingProduct() {
 
-        WebElement searchBox = driver.findElement(
-                By.id("small-searchterms"));
+        driver.get("https://demowebshop.tricentis.com/");
 
+        WebElement searchBox = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.id("small-searchterms")));
+
+        searchBox.clear();
         searchBox.sendKeys("computer");
 
-        driver.findElement(
-                By.cssSelector("input.button-1.search-box-button"))
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector("input.button-1.search-box-button")))
                 .click();
 
-        String result = driver.findElement(
-                By.className("page-title")).getText();
+        WebElement heading = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.className("page-title")));
+
+        WebElement product = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.className("product-item")));
+
+        String result = heading.getText();
 
         System.out.println("Search Result Heading: " + result);
+        System.out.println("Product Found: " + product.isDisplayed());
 
-        Assert.assertTrue(result.contains("Search"));
+        Assert.assertTrue(
+                result.contains("Search"),
+                "Search results page was not displayed");
+
+        Assert.assertTrue(
+                product.isDisplayed(),
+                "Product was not displayed in search results");
     }
 
+    // Test Case 3: Search non-existing product
+    @Test(priority = 8)
+    public void searchNonExistingProduct() {
 
+        driver.get("https://demowebshop.tricentis.com/");
 
-@Test(priority = 8)
-public void searchNonExistingProduct() {
+        WebElement searchBox = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.id("small-searchterms")));
 
-    driver.get("https://demowebshop.tricentis.com/");
+        searchBox.clear();
+        searchBox.sendKeys("xyzproduct123");
 
-    WebElement searchBox = driver.findElement(
-            By.id("small-searchterms"));
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector("input.button-1.search-box-button")))
+                .click();
 
-    searchBox.sendKeys("xyzproduct123");
+        WebElement body = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.tagName("body")));
 
-    driver.findElement(
-            By.cssSelector("input.button-1.search-box-button"))
-            .click();
+        String pageText = body.getText();
 
-    String pageText = driver.findElement(
-            By.tagName("body")).getText();
+        System.out.println("Search Result Message: " + pageText);
 
-    String message = "";
+        Assert.assertTrue(
+                pageText.contains("No products were found"),
+                "No product message was not displayed");
 
-    for (String line : pageText.split("\\n")) {
-
-        if (line.contains("No products were found")) {
-            message = line.trim();
-            break;
-        }
+        System.out.println(
+                "Invalid product search verified successfully");
     }
-
-    System.out.println("Search Result Message: " + message);
-
-    Assert.assertTrue(
-            message.contains("No products were found"),
-            "No product message was not displayed");
-
-    System.out.println("Invalid product search verified successfully");
-}
-
-
 }
