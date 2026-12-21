@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 public class SearchTest extends ParentTest {
 
     // Test Case 1: Verify search box
-    @Test(priority = 6)
+    @Test(priority = 1)
     public void verifySearchBox() {
 
         driver.get("https://demowebshop.tricentis.com/");
@@ -27,7 +27,7 @@ public class SearchTest extends ParentTest {
     }
 
     // Test Case 2: Search existing product
-    @Test(priority = 7)
+    @Test(priority = 2)
     public void searchExistingProduct() {
 
         driver.get("https://demowebshop.tricentis.com/");
@@ -67,7 +67,7 @@ public class SearchTest extends ParentTest {
     }
 
     // Test Case 3: Search non-existing product
-    @Test(priority = 8)
+    @Test(priority = 3)
     public void searchNonExistingProduct() {
 
         driver.get("https://demowebshop.tricentis.com/");
