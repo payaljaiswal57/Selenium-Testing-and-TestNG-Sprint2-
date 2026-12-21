@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 
 public class ProductTest extends ParentTest {
 
-    @Test(priority = 9)
+    @Test(priority = 1)
     public void openBooksCategory() {
 
         driver.get("https://demowebshop.tricentis.com/");
@@ -23,7 +23,7 @@ public class ProductTest extends ParentTest {
         Assert.assertTrue(heading.contains("Books"));
     }
 
-    @Test(priority = 10)
+    @Test(priority = 2)
     public void verifyProductName() {
 
         String product = driver.findElement(
@@ -34,7 +34,7 @@ public class ProductTest extends ParentTest {
         Assert.assertTrue(product.length() > 0);
     }
 
-    @Test(priority = 11)
+    @Test(priority = 3)
     public void verifyProductPrice() {
 
         String price = driver.findElement(
@@ -45,7 +45,7 @@ public class ProductTest extends ParentTest {
         Assert.assertTrue(price.length() > 0);
     }
 
-    @Test(priority = 12)
+    @Test(priority = 4)
     public void verifyProductImage() {
 
         boolean image = driver.findElement(
