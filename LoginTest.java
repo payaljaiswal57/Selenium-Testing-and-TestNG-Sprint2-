@@ -40,6 +40,23 @@ public class LoginTest extends ParentTest {
         driver.findElement(By.id("Password"))
                 .sendKeys(registeredPassword);
 
+        // Verify entered values before submitting
+        String enteredEmail = driver.findElement(
+                By.id("Email")).getAttribute("value");
+
+        String enteredPassword = driver.findElement(
+                By.id("Password")).getAttribute("value");
+
+        Assert.assertEquals(
+                enteredEmail,
+                registeredEmail,
+                "Entered email does not match registered email");
+
+        Assert.assertEquals(
+                enteredPassword,
+                registeredPassword,
+                "Entered password does not match registered password");
+
         driver.findElement(
                 By.cssSelector("input.button-1.login-button"))
                 .click();
@@ -50,9 +67,15 @@ public class LoginTest extends ParentTest {
         String account = driver.findElement(
                 By.className("account")).getText();
 
+        System.out.println("Registered Email: " + registeredEmail);
         System.out.println("Logged-in Account: " + account);
 
-        Assert.assertTrue(account.length() > 0);
+        Assert.assertEquals(
+                account.trim(),
+                registeredEmail,
+                "Login verification failed: Account email does not match");
+
+        System.out.println("Valid login verified successfully");
     }
 
     @Test(priority = 4)
