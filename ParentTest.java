@@ -19,11 +19,12 @@ public class ParentTest {
 
     @BeforeSuite
     public void setUp() {
-
-        System.setProperty(
-            "webdriver.chrome.driver",
-            "D:\\PAYAL\\tyit\\OJT\\ChromDriver\\chromedriver-win64\\chromedriver.exe"
-        );
+        //Use this when your windows do not allow chromedriver
+        
+        //System.setProperty(
+        //    "webdriver.chrome.driver",
+        //    "D:\\PAYAL\\tyit\\OJT\\ChromDriver\\chromedriver-win64\\chromedriver.exe"
+        //);
 
         driver = new ChromeDriver();
 
